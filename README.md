@@ -2,6 +2,8 @@
 
 An ESPHome component that gives Home Assistant full control over a Seeley Breezair (MagIQcool) evaporative cooler. It works by acting as a man-in-the-middle on the RS485 bus between the cooler unit and the wall panel — the panel continues to work normally, and Home Assistant can take or release control at any time.
 
+![ESPHome screenshot](esphome.png)
+
 ![Wiring Diagram](wiring_diagram.svg)
 
 ## How it works
