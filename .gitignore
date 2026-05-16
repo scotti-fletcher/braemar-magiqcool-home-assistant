@@ -5,5 +5,5 @@
 esphome/.esphome/
 esphome/secrets.yaml
 
-# Internal design briefs — not part of the published project
-pcb-brief/
+# Internal design — not part of the published project
+pcb-design/
