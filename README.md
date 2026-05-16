@@ -54,7 +54,7 @@ The device sits inline between the cooler and the wall panel. Unplug the RJ12 ca
 
 Copy the `esphome/` directory contents into your ESPHome config folder (typically `/config/esphome/` in Home Assistant OS).
 
-Create `esphome/secrets.yaml` with your credentials (this file is gitignored and never committed):
+Create `esphome/secrets.yaml`
 
 ```yaml
 wifi_ssid: "YourNetworkName"
