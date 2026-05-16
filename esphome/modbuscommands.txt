@@ -1,0 +1,68 @@
+Power on
+
+[HB] S1 bytes=0  S2 bytes=880
+S2 1 10 1 90 0 1 2 1 2C AB 8D
+S2 1 10 0 31 0 1 2 0 50 A2 4D
+
+Power Off
+S2 1 10 0 31 0 1 2 0 0 A2 71
+
+Fan Down (level 4)
+S2 1 10 0 31 0 1 2 0 40 A3 81
+
+Fan Down (level 3)
+S2 1 10 0 31 0 1 2 0 30 A2 65
+
+Fan Down (level 2)
+S2 1 10 0 31 0 1 2 0 20 A3 A9
+
+Fan Down (level 1)
+S2 1 10 0 31 0 1 2 0 10 A3 BD
+
+Cooling (water)
+S2 1 10 0 31 0 1 2 0 2 23 B0
+
+Vent (Fan only)
+S2 1 10 0 31 0 1 2 0 10 A3 BD
+
+
+Auto
+S2 1 10 0 31 0 1 2 0 2 23 B0
+
+Manual Control 
+S2 1 10 0 31 0 1 2 0 10 A3 BD
+
+
+Fan Up (level 2) 
+S2 1 10 0 31 0 1 2 0 20 A3 A9
+
+
+Fan Up (level 3)
+S2 1 10 0 31 0 1 2 0 30 A2 65
+
+Fan up  (level 4)
+S2 1 10 0 31 0 1 2 0 40 A3 81
+
+Level 5
+S2 1 10 0 31 0 1 2 0 50 A2 4D
+
+Fan Up (level 6)
+S2 1 10 0 31 0 1 2 0 60 A2 59
+
+Fan Level 7
+S2 1 10 0 31 0 1 2 0 70 A3 95
+
+Fan Level 8
+S2 1 10 0 31 0 1 2 0 80 A3 D1
+
+Fan Level 9
+S2 1 10 0 31 0 1 2 0 90 A2 1D
+
+Fan Level 10
+S2 1 10 0 31 0 1 2 0 A0 A2 9
+
+
+
+Power Off
+S2 1 10 0 31 0 1 2 0 0 A2 71
+

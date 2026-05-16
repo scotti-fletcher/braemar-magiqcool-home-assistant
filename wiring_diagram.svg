@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+  <defs>
+    <style>
+      text { font-family: monospace; font-size: 11px; fill: #e0e0e0; }
+      .title { font-size: 18px; font-weight: bold; fill: #ffffff; }
+      .label { font-size: 10px; fill: #cccccc; }
+      .netlabel { font-size: 9px; font-weight: bold; }
+      .comp-title { font-size: 13px; font-weight: bold; fill: #ffffff; }
+      .pin-used { fill: #ffcc00; }
+      .pin-gnd  { fill: #888888; }
+      .pin-nc   { fill: #555555; }
+      rect.comp { fill: #1a2a3a; stroke: #4a7aaf; stroke-width: 1.5; rx: 4; }
+      rect.rj   { fill: #1a3a2a; stroke: #4aaf7a; stroke-width: 1.5; rx: 4; }
+      rect.max  { fill: #2a1a3a; stroke: #7a4aaf; stroke-width: 1.5; rx: 4; }
+      line { stroke-width: 1.5; }
+      .vcc   { stroke: #ff4444; }
+      .gnd   { stroke: #888888; }
+      .cro   { stroke: #44aaff; }
+      .crde  { stroke: #aa44ff; }
+      .cdi   { stroke: #2266cc; }
+      .pro   { stroke: #44ff88; }
+      .prde  { stroke: #88ff44; }
+      .pdi   { stroke: #aacc44; }
+      .ca    { stroke: #ff8800; }
+      .cb    { stroke: #ffaa44; }
+      .pa    { stroke: #ff44aa; }
+      .pb    { stroke: #ff88cc; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="820" fill="#0d1117"/>
+
+  <!-- Title -->
+  <text x="700" y="32" class="title" text-anchor="middle">Breezair MITM Controller — Wiring Diagram</text>
+
+  <!-- ═══════════════════ LEGEND ═══════════════════ -->
+  <rect x="10" y="50" width="160" height="320" class="comp" fill="#111820"/>
+  <text x="90" y="68" class="comp-title" text-anchor="middle">Legend</text>
+  <line x1="20" y1="78" x2="60" y2="78" class="vcc"/>
+  <text x="68" y="82" class="label">VCC (5V)</text>
+  <line x1="20" y1="96" x2="60" y2="96" class="gnd"/>
+  <text x="68" y="100" class="label">GND</text>
+  <line x1="20" y1="114" x2="60" y2="114" class="cro"/>
+  <text x="68" y="118" class="label">COOL_RO</text>
+  <line x1="20" y1="132" x2="60" y2="132" class="crde"/>
+  <text x="68" y="136" class="label">COOL_RE/DE</text>
+  <line x1="20" y1="150" x2="60" y2="150" class="cdi"/>
+  <text x="68" y="154" class="label">COOL_DI</text>
+  <line x1="20" y1="168" x2="60" y2="168" class="pro"/>
+  <text x="68" y="172" class="label">PAN_RO</text>
+  <line x1="20" y1="186" x2="60" y2="186" class="prde"/>
+  <text x="68" y="190" class="label">PAN_RE/DE</text>
+  <line x1="20" y1="204" x2="60" y2="204" class="pdi"/>
+  <text x="68" y="208" class="label">PAN_DI</text>
+  <line x1="20" y1="222" x2="60" y2="222" class="ca"/>
+  <text x="68" y="226" class="label">COOL_A</text>
+  <line x1="20" y1="240" x2="60" y2="240" class="cb"/>
+  <text x="68" y="244" class="label">COOL_B</text>
+  <line x1="20" y1="258" x2="60" y2="258" class="pa"/>
+  <text x="68" y="262" class="label">PAN_A</text>
+  <line x1="20" y1="276" x2="60" y2="276" class="pb"/>
+  <text x="68" y="280" class="label">PAN_B</text>
+  <circle cx="30" cy="298" r="5" fill="#ffcc00"/>
+  <text x="44" y="302" class="label">active pin</text>
+  <circle cx="30" cy="316" r="5" fill="#444444"/>
+  <text x="44" y="320" class="label">NC pin</text>
+  <circle cx="30" cy="334" r="5" fill="#555555"/>
+  <text x="44" y="338" class="label">unused (socket present)</text>
+  <text x="44" y="356" class="label">RE+DE tied on PCB</text>
+
+  <!-- ═══════════════════ FIREBEETLE ═══════════════════ -->
+  <rect x="190" y="50" width="260" height="720" class="comp"/>
+  <text x="320" y="72" class="comp-title" text-anchor="middle">FireBeetle 2 ESP32-E</text>
+  <text x="320" y="88" class="label" text-anchor="middle">DFR0654 — female socket on PCB</text>
+
+  <!-- Left row header -->
+  <text x="225" y="110" class="label" text-anchor="middle">LEFT (18)</text>
+  <!-- Right row header -->
+  <text x="415" y="110" class="label" text-anchor="middle">RIGHT (14)</text>
+
+  <!-- USB end indicator -->
+  <rect x="240" y="118" width="170" height="18" fill="#2a3a4a" rx="2"/>
+  <text x="325" y="131" class="label" text-anchor="middle" fill="#ffaa00">◄ USB END (left edge of PCB)</text>
+
+  <!-- Left row pins (18) — labels on RIGHT side of circle (into space between rows) -->
+  <!-- Pin 1 RST -->
+  <circle cx="225" cy="155" r="5" fill="#444"/>
+  <text x="213" y="159" class="label" text-anchor="end">1</text>
+  <text x="237" y="159" class="label">RST</text>
+  <!-- Pin 2 3V3 -->
+  <circle cx="225" cy="185" r="5" fill="#444"/>
+  <text x="213" y="189" class="label" text-anchor="end">2</text>
+  <text x="237" y="189" class="label">3V3</text>
+  <!-- Pin 3 NC -->
+  <circle cx="225" cy="215" r="5" fill="#444"/>
+  <text x="213" y="219" class="label" text-anchor="end">3</text>
+  <text x="237" y="219" class="label">NC</text>
+  <!-- Pin 4 GND (via GND plane — not explicitly wired in diagram) -->
+  <circle cx="225" cy="245" r="5" class="pin-gnd"/>
+  <text x="213" y="249" class="label" text-anchor="end">4</text>
+  <text x="237" y="249" class="label" fill="#888">GND</text>
+  <!-- Pin 5 EN -->
+  <circle cx="225" cy="275" r="5" fill="#444"/>
+  <text x="213" y="279" class="label" text-anchor="end">5</text>
+  <text x="237" y="279" class="label">EN</text>
+  <!-- Pin 6 SCK -->
+  <circle cx="225" cy="305" r="5" fill="#444"/>
+  <text x="213" y="309" class="label" text-anchor="end">6</text>
+  <text x="237" y="309" class="label">SCK/18</text>
+  <!-- Pin 7 MOSI -->
+  <circle cx="225" cy="335" r="5" fill="#444"/>
+  <text x="213" y="339" class="label" text-anchor="end">7</text>
+  <text x="237" y="339" class="label">MOSI/23</text>
+  <!-- Pin 8 MISO -->
+  <circle cx="225" cy="365" r="5" fill="#444"/>
+  <text x="213" y="369" class="label" text-anchor="end">8</text>
+  <text x="237" y="369" class="label">MISO/19</text>
+  <!-- Pin 9 SCL -->
+  <circle cx="225" cy="395" r="5" fill="#444"/>
+  <text x="213" y="399" class="label" text-anchor="end">9</text>
+  <text x="237" y="399" class="label">SCL/22</text>
+  <!-- Pin 10 SDA -->
+  <circle cx="225" cy="425" r="5" fill="#444"/>
+  <text x="213" y="429" class="label" text-anchor="end">10</text>
+  <text x="237" y="429" class="label">SDA/21</text>
+  <!-- Pin 11 D9 -->
+  <circle cx="225" cy="455" r="5" fill="#444"/>
+  <text x="213" y="459" class="label" text-anchor="end">11</text>
+  <text x="237" y="459" class="label">D9/2</text>
+  <!-- Pin 12 D7 -->
+  <circle cx="225" cy="485" r="5" fill="#444"/>
+  <text x="213" y="489" class="label" text-anchor="end">12</text>
+  <text x="237" y="489" class="label">D7/13</text>
+  <!-- Pin 13 D6/GPIO14 PAN_REDE -->
+  <circle cx="225" cy="515" r="6" class="pin-used"/>
+  <text x="213" y="519" class="label" text-anchor="end">13</text>
+  <text x="237" y="519" class="label" fill="#88ff44">D6/GPIO14</text>
+  <!-- Pin 14 D5/GPIO0 COOL_REDE -->
+  <circle cx="225" cy="545" r="6" class="pin-used"/>
+  <text x="213" y="549" class="label" text-anchor="end">14</text>
+  <text x="237" y="549" class="label" fill="#aa44ff">D5/GPIO0</text>
+  <!-- Pin 15 D3/GPIO26 PAN_RO -->
+  <circle cx="225" cy="575" r="6" class="pin-used"/>
+  <text x="213" y="579" class="label" text-anchor="end">15</text>
+  <text x="237" y="579" class="label" fill="#44ff88">D3/GPIO26</text>
+  <!-- Pin 16 D2/GPIO25 PAN_DI -->
+  <circle cx="225" cy="605" r="6" class="pin-used"/>
+  <text x="213" y="609" class="label" text-anchor="end">16</text>
+  <text x="237" y="609" class="label" fill="#aacc44">D2/GPIO25</text>
+  <!-- Pin 17 TXD -->
+  <circle cx="225" cy="635" r="5" fill="#444"/>
+  <text x="213" y="639" class="label" text-anchor="end">17</text>
+  <text x="237" y="639" class="label">TXD/1</text>
+  <!-- Pin 18 RXD -->
+  <circle cx="225" cy="665" r="5" fill="#444"/>
+  <text x="213" y="669" class="label" text-anchor="end">18</text>
+  <text x="237" y="669" class="label">RXD/3</text>
+
+  <!-- Right row pins (14) — bottom-aligned with left row (pin 14 aligns with left pin 18 at y=665) -->
+  <!-- Pin 1 VCC (y = 665 - 13*30 = 275) -->
+  <circle cx="415" cy="275" r="6" class="pin-used"/>
+  <text x="425" y="279" class="label">1</text>
+  <text x="447" y="279" class="label" fill="#ff4444">VCC 5V</text>
+  <!-- Pin 2 3V3 -->
+  <circle cx="415" cy="305" r="5" fill="#444"/>
+  <text x="425" y="309" class="label">2</text>
+  <text x="447" y="309" class="label">3V3</text>
+  <!-- Pin 3 GND -->
+  <circle cx="415" cy="335" r="6" class="pin-used"/>
+  <text x="425" y="339" class="label">3</text>
+  <text x="447" y="339" class="label" fill="#888">GND</text>
+  <!-- Pin 4 SCL -->
+  <circle cx="415" cy="365" r="5" fill="#444"/>
+  <text x="425" y="369" class="label">4  SCL</text>
+  <!-- Pin 5 SDA -->
+  <circle cx="415" cy="395" r="5" fill="#444"/>
+  <text x="425" y="399" class="label">5  SDA</text>
+  <!-- Pin 6 A4 -->
+  <circle cx="415" cy="425" r="5" fill="#444"/>
+  <text x="425" y="429" class="label">6  A4/15</text>
+  <!-- Pin 7 A3 -->
+  <circle cx="415" cy="455" r="5" fill="#444"/>
+  <text x="425" y="459" class="label">7  A3/35</text>
+  <!-- Pin 8 A2 -->
+  <circle cx="415" cy="485" r="5" fill="#444"/>
+  <text x="425" y="489" class="label">8  A2/34</text>
+  <!-- Pin 9 A1 -->
+  <circle cx="415" cy="515" r="5" fill="#444"/>
+  <text x="425" y="519" class="label">9  A1/39</text>
+  <!-- Pin 10 A0 -->
+  <circle cx="415" cy="545" r="5" fill="#444"/>
+  <text x="425" y="549" class="label">10 A0/36</text>
+  <!-- Pin 11 D13 -->
+  <circle cx="415" cy="575" r="5" fill="#444"/>
+  <text x="425" y="579" class="label">11 D13/12</text>
+  <!-- Pin 12 D12 -->
+  <circle cx="415" cy="605" r="5" fill="#444"/>
+  <text x="425" y="609" class="label">12 D12/4</text>
+  <!-- Pin 13 D11/GPIO16 COOL_RO -->
+  <circle cx="415" cy="635" r="6" class="pin-used"/>
+  <text x="425" y="639" class="label">13</text>
+  <text x="447" y="639" class="label" fill="#44aaff">D11/GPIO16</text>
+  <!-- Pin 14 D10/GPIO17 COOL_DI -->
+  <circle cx="415" cy="665" r="6" class="pin-used"/>
+  <text x="425" y="669" class="label">14</text>
+  <text x="447" y="669" class="label" fill="#2266cc">D10/GPIO17</text>
+
+
+  <!-- ═══════════════════ COOLER MAX485 ═══════════════════ -->
+  <rect x="610" y="50" width="170" height="440" class="max"/>
+  <text x="695" y="70" class="comp-title" text-anchor="middle">Cooler MAX485</text>
+  <text x="695" y="84" class="label" text-anchor="middle">Female socket — module plugs in</text>
+
+  <!-- Top row: VCC B A GND -->
+  <text x="695" y="105" class="label" text-anchor="middle" fill="#aaa">TOP ROW</text>
+  <text x="695" y="118" class="label" text-anchor="middle">VCC · B · A · GND</text>
+  <!-- VCC -->
+  <circle cx="633" cy="135" r="6" class="pin-used"/>
+  <text x="633" y="152" class="label" text-anchor="middle" fill="#ff4444">VCC</text>
+  <!-- B -->
+  <circle cx="666" cy="135" r="6" class="pin-used"/>
+  <text x="666" y="152" class="label" text-anchor="middle" fill="#ffaa44">B</text>
+  <!-- A -->
+  <circle cx="699" cy="135" r="6" class="pin-used"/>
+  <text x="699" y="152" class="label" text-anchor="middle" fill="#ff8800">A</text>
+  <!-- GND -->
+  <circle cx="732" cy="135" r="6" class="pin-used"/>
+  <text x="732" y="152" class="label" text-anchor="middle" fill="#888">GND</text>
+
+  <!-- Module body -->
+  <rect x="620" y="165" width="150" height="200" fill="#221133" stroke="#7a4aaf" stroke-width="1" rx="3"/>
+  <text x="695" y="260" class="label" text-anchor="middle" fill="#7a4aaf">MAX485</text>
+  <text x="695" y="278" class="label" text-anchor="middle" fill="#666">module body</text>
+  <text x="695" y="296" class="label" text-anchor="middle" fill="#666">sits here</text>
+  <text x="695" y="320" class="label" text-anchor="middle" fill="#888">← 15 mm →</text>
+  <line x1="695" y1="330" x2="695" y2="165" stroke="#444" stroke-width="1" stroke-dasharray="3"/>
+  <line x1="695" y1="365" x2="695" y2="500" stroke="#444" stroke-width="1" stroke-dasharray="3"/>
+
+  <!-- Bottom row: RO RE DE DI -->
+  <text x="695" y="385" class="label" text-anchor="middle" fill="#aaa">BOTTOM ROW</text>
+  <text x="695" y="398" class="label" text-anchor="middle">RO · RE · DE · DI</text>
+  <!-- RO -->
+  <circle cx="633" cy="415" r="6" class="pin-used"/>
+  <text x="633" y="432" class="label" text-anchor="middle" fill="#44aaff">RO</text>
+  <!-- RE -->
+  <circle cx="666" cy="415" r="6" class="pin-used"/>
+  <text x="666" y="432" class="label" text-anchor="middle" fill="#aa44ff">RE</text>
+  <!-- DE -->
+  <circle cx="699" cy="415" r="6" class="pin-used"/>
+  <text x="699" y="432" class="label" text-anchor="middle" fill="#aa44ff">DE</text>
+  <!-- DI -->
+  <circle cx="732" cy="415" r="6" class="pin-used"/>
+  <text x="732" y="432" class="label" text-anchor="middle" fill="#2266cc">DI</text>
+  <!-- RE+DE tie line -->
+  <line x1="666" y1="415" x2="699" y2="415" stroke="#aa44ff" stroke-width="2.5"/>
+  <text x="683" y="445" class="label" text-anchor="middle" fill="#aa44ff">tied</text>
+
+  <!-- ═══════════════════ PANEL MAX485 ═══════════════════ -->
+  <rect x="810" y="50" width="170" height="440" class="max"/>
+  <text x="895" y="70" class="comp-title" text-anchor="middle">Panel MAX485</text>
+  <text x="895" y="84" class="label" text-anchor="middle">Female socket — module plugs in</text>
+
+  <!-- Top row -->
+  <text x="895" y="105" class="label" text-anchor="middle" fill="#aaa">TOP ROW</text>
+  <text x="895" y="118" class="label" text-anchor="middle">VCC · B · A · GND</text>
+  <circle cx="833" cy="135" r="6" class="pin-used"/>
+  <text x="833" y="152" class="label" text-anchor="middle" fill="#ff4444">VCC</text>
+  <circle cx="866" cy="135" r="6" class="pin-used"/>
+  <text x="866" y="152" class="label" text-anchor="middle" fill="#ff88cc">B</text>
+  <circle cx="899" cy="135" r="6" class="pin-used"/>
+  <text x="899" y="152" class="label" text-anchor="middle" fill="#ff44aa">A</text>
+  <circle cx="932" cy="135" r="6" class="pin-used"/>
+  <text x="932" y="152" class="label" text-anchor="middle" fill="#888">GND</text>
+
+  <!-- Module body -->
+  <rect x="820" y="165" width="150" height="200" fill="#221133" stroke="#7a4aaf" stroke-width="1" rx="3"/>
+  <text x="895" y="260" class="label" text-anchor="middle" fill="#7a4aaf">MAX485</text>
+  <text x="895" y="278" class="label" text-anchor="middle" fill="#666">module body</text>
+  <text x="895" y="296" class="label" text-anchor="middle" fill="#666">sits here</text>
+  <text x="895" y="320" class="label" text-anchor="middle" fill="#888">← 15 mm →</text>
+
+  <!-- Bottom row -->
+  <text x="895" y="385" class="label" text-anchor="middle" fill="#aaa">BOTTOM ROW</text>
+  <text x="895" y="398" class="label" text-anchor="middle">RO · RE · DE · DI</text>
+  <circle cx="833" cy="415" r="6" class="pin-used"/>
+  <text x="833" y="432" class="label" text-anchor="middle" fill="#44ff88">RO</text>
+  <circle cx="866" cy="415" r="6" class="pin-used"/>
+  <text x="866" y="432" class="label" text-anchor="middle" fill="#88ff44">RE</text>
+  <circle cx="899" cy="415" r="6" class="pin-used"/>
+  <text x="899" y="432" class="label" text-anchor="middle" fill="#88ff44">DE</text>
+  <circle cx="932" cy="415" r="6" class="pin-used"/>
+  <text x="932" y="432" class="label" text-anchor="middle" fill="#aacc44">DI</text>
+  <line x1="866" y1="415" x2="899" y2="415" stroke="#88ff44" stroke-width="2.5"/>
+  <text x="883" y="445" class="label" text-anchor="middle" fill="#88ff44">tied</text>
+
+  <!-- ═══════════════════ COOLER RJ12 ═══════════════════ -->
+  <rect x="1050" y="50" width="150" height="230" class="rj"/>
+  <text x="1125" y="70" class="comp-title" text-anchor="middle">Cooler RJ12</text>
+  <text x="1125" y="84" class="label" text-anchor="middle">6-pin 2.54 mm female header</text>
+  <text x="1125" y="98" class="label" text-anchor="middle" fill="#4aaf7a">RJ12 breakout module plugs in</text>
+  <!-- Pins — pin 6 at top, pin 1 at bottom (matches physical breakout orientation) -->
+  <circle cx="1080" cy="130" r="6" class="pin-used"/>
+  <text x="1093" y="134" class="label" fill="#888">Pin 6  GND</text>
+  <circle cx="1080" cy="158" r="5" fill="#444"/>
+  <text x="1093" y="162" class="label">Pin 5  NC</text>
+  <circle cx="1080" cy="186" r="6" class="pin-used"/>
+  <text x="1093" y="190" class="label" fill="#888">Pin 4  GND</text>
+  <circle cx="1080" cy="214" r="6" class="pin-used"/>
+  <text x="1093" y="218" class="label" fill="#ff8800">Pin 3  COOL_A</text>
+  <circle cx="1080" cy="242" r="6" class="pin-used"/>
+  <text x="1093" y="246" class="label" fill="#ffaa44">Pin 2  COOL_B</text>
+  <circle cx="1080" cy="270" r="5" fill="#444"/>
+  <text x="1093" y="274" class="label">Pin 1  NC</text>
+  <!-- Cooler cable label -->
+  <text x="1250" y="218" class="label" fill="#4aaf7a">→ to Cooler</text>
+  <text x="1250" y="233" class="label" fill="#4aaf7a">  (RS485 bus)</text>
+  <line x1="1200" y1="214" x2="1240" y2="214" stroke="#4aaf7a" stroke-dasharray="4"/>
+
+  <!-- ═══════════════════ PANEL RJ12 ═══════════════════ -->
+  <rect x="1050" y="330" width="150" height="250" class="rj"/>
+  <text x="1125" y="350" class="comp-title" text-anchor="middle">Panel RJ12</text>
+  <text x="1125" y="364" class="label" text-anchor="middle">6-pin 2.54 mm female header</text>
+  <text x="1125" y="378" class="label" text-anchor="middle" fill="#4aaf7a">RJ12 breakout module plugs in</text>
+  <!-- Pins — pin 6 at top, pin 1 at bottom (matches physical breakout orientation) -->
+  <circle cx="1080" cy="408" r="5" fill="#444"/>
+  <text x="1093" y="412" class="label">Pin 6  NC</text>
+  <circle cx="1080" cy="436" r="6" class="pin-used"/>
+  <text x="1093" y="440" class="label" fill="#ff4444">Pin 5  VCC 5V</text>
+  <circle cx="1080" cy="464" r="6" class="pin-used"/>
+  <text x="1093" y="468" class="label" fill="#888">Pin 4  GND</text>
+  <circle cx="1080" cy="492" r="6" class="pin-used"/>
+  <text x="1093" y="496" class="label" fill="#ff44aa">Pin 3  PAN_A</text>
+  <circle cx="1080" cy="520" r="6" class="pin-used"/>
+  <text x="1093" y="524" class="label" fill="#ff88cc">Pin 2  PAN_B</text>
+  <circle cx="1080" cy="548" r="5" fill="#444"/>
+  <text x="1093" y="552" class="label">Pin 1  NC</text>
+  <!-- Panel cable label -->
+  <text x="1250" y="496" class="label" fill="#4aaf7a">→ to Wall Panel</text>
+  <text x="1250" y="511" class="label" fill="#4aaf7a">  (RS485 + power)</text>
+  <line x1="1200" y1="492" x2="1240" y2="492" stroke="#4aaf7a" stroke-dasharray="4"/>
+
+  <!-- ═══════════════════ WIRING LINES ═══════════════════ -->
+
+  <!-- VCC: FB-RIGHT pin1 → Cooler-top VCC → Panel-top VCC → Panel-RJ12 pin5 -->
+  <line x1="415" y1="275" x2="550" y2="275" class="vcc"/>
+  <line x1="550" y1="275" x2="550" y2="90" class="vcc"/>
+  <line x1="550" y1="90" x2="633" y2="90" class="vcc"/>
+  <line x1="633" y1="90" x2="633" y2="135" class="vcc"/>
+  <line x1="633" y1="90" x2="833" y2="90" class="vcc"/>
+  <line x1="833" y1="90" x2="833" y2="135" class="vcc"/>
+  <line x1="833" y1="90" x2="1000" y2="90" class="vcc"/>
+  <line x1="1000" y1="90" x2="1000" y2="436" class="vcc"/>
+  <line x1="1000" y1="436" x2="1080" y2="436" class="vcc"/>
+
+  <!-- GND: FB-RIGHT pin3 only (FB-LEFT pin4 connects via GND plane, not explicitly wired) -->
+  <!-- From pin3 to vertical GND bus at x=570 -->
+  <line x1="415" y1="335" x2="570" y2="335" class="gnd"/>
+  <!-- Vertical bus — up to y=150 (above pin row at y=135), down to y=780 -->
+  <line x1="570" y1="335" x2="570" y2="150" class="gnd"/>
+  <line x1="570" y1="335" x2="570" y2="780" class="gnd"/>
+  <!-- Cooler-top GND: horizontal at y=150 (clears pin circles at y=135), short drop to pin -->
+  <line x1="570" y1="150" x2="732" y2="150" class="gnd"/>
+  <line x1="732" y1="150" x2="732" y2="135" class="gnd"/>
+  <!-- Panel-top GND: continue at y=150 to Panel GND column, drop to pin -->
+  <line x1="732" y1="150" x2="932" y2="150" class="gnd"/>
+  <line x1="932" y1="150" x2="932" y2="135" class="gnd"/>
+  <!-- Bottom bus to right-side GND rail at x=1035 (clear of all RJ12 boxes at x=1050) -->
+  <line x1="570" y1="780" x2="1035" y2="780" class="gnd"/>
+  <line x1="1035" y1="780" x2="1035" y2="130" class="gnd"/>
+  <!-- Cooler RJ12 Pin 6 (y=130) and Pin 4 (y=186): horizontal stubs from rail -->
+  <line x1="1035" y1="130" x2="1080" y2="130" class="gnd"/>
+  <line x1="1035" y1="186" x2="1080" y2="186" class="gnd"/>
+  <!-- Panel RJ12 Pin 4: horizontal stub from rail -->
+  <line x1="1035" y1="464" x2="1080" y2="464" class="gnd"/>
+
+  <!-- COOL_RO: FB-RIGHT pin13 → Cooler-bot RO -->
+  <line x1="415" y1="635" x2="595" y2="635" class="cro"/>
+  <line x1="595" y1="635" x2="595" y2="415" class="cro"/>
+  <line x1="595" y1="415" x2="633" y2="415" class="cro"/>
+
+  <!-- COOL_REDE: FB-LEFT pin14 → Cooler-bot RE+DE -->
+  <line x1="225" y1="545" x2="580" y2="545" class="crde"/>
+  <line x1="580" y1="545" x2="580" y2="440" class="crde"/>
+  <line x1="580" y1="440" x2="666" y2="440" class="crde"/>
+  <line x1="666" y1="440" x2="666" y2="415" class="crde"/>
+
+  <!-- COOL_DI: FB-RIGHT pin14 → Cooler-bot DI -->
+  <line x1="415" y1="665" x2="608" y2="665" class="cdi"/>
+  <line x1="608" y1="665" x2="608" y2="455" class="cdi"/>
+  <line x1="608" y1="455" x2="732" y2="455" class="cdi"/>
+  <line x1="732" y1="455" x2="732" y2="415" class="cdi"/>
+
+  <!-- PAN_RO: FB-LEFT pin15 → Panel-bot RO -->
+  <line x1="225" y1="575" x2="563" y2="575" class="pro"/>
+  <line x1="563" y1="575" x2="563" y2="760" class="pro"/>
+  <line x1="563" y1="760" x2="795" y2="760" class="pro"/>
+  <line x1="795" y1="760" x2="795" y2="415" class="pro"/>
+  <line x1="795" y1="415" x2="833" y2="415" class="pro"/>
+
+  <!-- PAN_REDE: FB-LEFT pin13 → Panel-bot RE+DE -->
+  <line x1="225" y1="515" x2="556" y2="515" class="prde"/>
+  <line x1="556" y1="515" x2="556" y2="770" class="prde"/>
+  <line x1="556" y1="770" x2="810" y2="770" class="prde"/>
+  <line x1="810" y1="770" x2="810" y2="455" class="prde"/>
+  <line x1="810" y1="455" x2="866" y2="455" class="prde"/>
+  <line x1="866" y1="455" x2="866" y2="415" class="prde"/>
+
+  <!-- PAN_DI: FB-LEFT pin16 → Panel-bot DI -->
+  <line x1="225" y1="605" x2="543" y2="605" class="pdi"/>
+  <line x1="543" y1="605" x2="543" y2="750" class="pdi"/>
+  <line x1="543" y1="750" x2="820" y2="750" class="pdi"/>
+  <line x1="820" y1="750" x2="820" y2="465" class="pdi"/>
+  <line x1="820" y1="465" x2="932" y2="465" class="pdi"/>
+  <line x1="932" y1="465" x2="932" y2="415" class="pdi"/>
+
+  <!-- COOL_A: Cooler-top A → RJ12-Cooler pin3 -->
+  <line x1="699" y1="135" x2="699" y2="115" class="ca"/>
+  <line x1="699" y1="115" x2="1020" y2="115" class="ca"/>
+  <line x1="1020" y1="115" x2="1020" y2="214" class="ca"/>
+  <line x1="1020" y1="214" x2="1080" y2="214" class="ca"/>
+
+  <!-- COOL_B: Cooler-top B → RJ12-Cooler pin2 -->
+  <line x1="666" y1="135" x2="666" y2="110" class="cb"/>
+  <line x1="666" y1="110" x2="1030" y2="110" class="cb"/>
+  <line x1="1030" y1="110" x2="1030" y2="242" class="cb"/>
+  <line x1="1030" y1="242" x2="1080" y2="242" class="cb"/>
+
+  <!-- PAN_A: Panel-top A → RJ12-Panel pin3 -->
+  <line x1="899" y1="135" x2="899" y2="105" class="pa"/>
+  <line x1="899" y1="105" x2="1040" y2="105" class="pa"/>
+  <line x1="1040" y1="105" x2="1040" y2="492" class="pa"/>
+  <line x1="1040" y1="492" x2="1080" y2="492" class="pa"/>
+
+  <!-- PAN_B: Panel-top B → RJ12-Panel pin2 -->
+  <line x1="866" y1="135" x2="866" y2="100" class="pb"/>
+  <line x1="866" y1="100" x2="1045" y2="100" class="pb"/>
+  <line x1="1045" y1="100" x2="1045" y2="520" class="pb"/>
+  <line x1="1045" y1="520" x2="1080" y2="520" class="pb"/>
+
+  <!-- Footer -->
+  <text x="700" y="800" class="label" text-anchor="middle" fill="#666">
+    Breezair MITM Controller — PCB Design Brief — seeley-breezair-controller project
+  </text>
+</svg>

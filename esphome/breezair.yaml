@@ -1,0 +1,52 @@
+esphome:
+  name: breezair
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  min_auth_mode: WPA2
+  ap:
+    ssid: "Breezair Fallback Hotspot"
+    password: "breezair123"
+
+captive_portal:
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [breezair]
+
+# UART1 = cooler bus (S1)  RX=GPIO16/D11  TX=GPIO17/D10  DE/RE=GPIO12/D5
+# UART2 = panel  bus (S2)  RX=GPIO26/D3   TX=GPIO25/D2   DE/RE=GPIO14/D6
+uart:
+  - id: cooler_uart
+    rx_pin: GPIO16
+    tx_pin: GPIO17
+    baud_rate: 9600
+
+  - id: panel_uart
+    rx_pin: GPIO26
+    tx_pin: GPIO25
+    baud_rate: 9600
+
+climate:
+  - platform: breezair
+    name: "Breezair Cooler"
+    cooler_uart: cooler_uart
+    panel_uart: panel_uart
