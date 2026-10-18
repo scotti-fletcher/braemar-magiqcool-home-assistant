@@ -39,7 +39,7 @@ Pin assignments on the FireBeetle 2 ESP32-E:
 |--------|------|------------------|
 | Cooler bus RX (S1) | GPIO16 | D11 |
 | Cooler bus TX (S1) | GPIO17 | D10 |
-| Cooler bus DE/RE | GPIO12 | D5 |
+| Cooler bus DE/RE | GPIO0 | D5 |
 | Panel bus RX (S2) | GPIO26 | D3 |
 | Panel bus TX (S2) | GPIO25 | D2 |
 | Panel bus DE/RE | GPIO14 | D6 |
@@ -85,7 +85,7 @@ The device exposes a single `climate` entity:
 
 | Feature | Options |
 |---------|---------|
-| Mode | Off, Cool (pump + auto fan), Fan only |
+| Mode | Off, Cool (pump on, at the selected fan speed), Fan only |
 | Fan speed | 1 – 10 |
 
 ## Protocol reference
@@ -95,10 +95,11 @@ The wall panel communicates with the cooler using Modbus RTU over RS485 at 9600 
 | Register value | Meaning |
 |----------------|---------|
 | `0x0000` | Power off |
-| `0x0002` | Cooling (pump + auto fan) |
-| `0x0010` | Fan only, speed 1 |
-| `0x0020` | Fan only, speed 2 |
-| `0x0030` – `0x00A0` | Fan only, speeds 3 – 10 |
+| `0x0010` – `0x00A0` | Fan only (vent), speeds 1 – 10 (speed × 0x10) |
+| `0x0012` – `0x00A2` | Cooling (pump on), speeds 1 – 10 (speed × 0x10, plus 0x02) |
+| `0x0002` | Cooling, Auto fan (cooler chooses speed from its thermostat) |
+
+The high nibble is the fan speed and the low nibble holds the mode bits. The panel also writes register `0x0190` (value 300) at power-on and polls status registers `0x0035` and `0x003B`; the cooler acknowledges every write.
 
 Raw captured frames from reverse-engineering the protocol are in [`esphome/modbuscommands.txt`](esphome/modbuscommands.txt).
 

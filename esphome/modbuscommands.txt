@@ -1,6 +1,4 @@
 Power on
-
-[HB] S1 bytes=0  S2 bytes=880
 S2 1 10 1 90 0 1 2 1 2C AB 8D
 S2 1 10 0 31 0 1 2 0 50 A2 4D
 
@@ -19,8 +17,11 @@ S2 1 10 0 31 0 1 2 0 20 A3 A9
 Fan Down (level 1)
 S2 1 10 0 31 0 1 2 0 10 A3 BD
 
-Cooling (water)
+Cooling (water) - Auto fan
 S2 1 10 0 31 0 1 2 0 2 23 B0
+
+Cooling (water) - manual fan speed 3   (captured 2026-10-18; value = speed*0x10 | 0x02)
+S2 1 10 0 31 0 1 2 0 32 23 A4
 
 Vent (Fan only)
 S2 1 10 0 31 0 1 2 0 10 A3 BD
@@ -60,8 +61,6 @@ S2 1 10 0 31 0 1 2 0 90 A2 1D
 
 Fan Level 10
 S2 1 10 0 31 0 1 2 0 A0 A2 9
-
-
 
 Power Off
 S2 1 10 0 31 0 1 2 0 0 A2 71

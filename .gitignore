@@ -7,3 +7,4 @@ esphome/secrets.yaml
 
 # Internal design — not part of the published project
 pcb-design/
+__pycache__/
